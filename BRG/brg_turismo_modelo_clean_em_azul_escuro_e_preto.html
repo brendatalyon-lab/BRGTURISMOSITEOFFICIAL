@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRG Turismo — Passagens, Fretamento &amp; Encomendas | SP · GO · MA · PI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            voidBlack: '#000000',
+            deepBlack: '#050914',
+            navySurface: '#081226',
+            navyCard: '#0C1A36',
+            navyBorder: '#162D59',
+            navyBorderStrong: '#24478A',
+            navyAction: '#1E438A',
+            navyActionHover: '#2855AD',
+            blueText: '#3B6EC9',
+            blueTextSoft: '#2E5BB0',
+            blueTextDim: '#214488',
+          },
+          boxShadow: {
+            navyGlow: '0 24px 70px -18px rgba(30, 67, 138, 0.35)',
+            cardGlow: '0 18px 46px -14px rgba(30, 67, 138, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html,
+    body {
+      overflow-x: hidden;
+      max-width: 100%;
+      background-color: #000000;
+      color: #3B6EC9;
+    }
+
+    @media (max-width: 767px) {
+      input,
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .anim-enter {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .clean-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.24s ease,
+                  background-color 0.24s ease;
+    }
+
+    .clean-card:hover {
+      transform: translateY(-3px);
+    }
+
+    img {
+      filter: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter,
+      .clean-card {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-voidBlack text-blueText font-sans antialiased selection:bg-navyAction selection:text-blueText pb-24 md:pb-0">
+  <!-- ==================== CABEÇALHO ENXUTO ==================== -->
+  <header class="sticky top-0 z-40 bg-voidBlack/95 backdrop-blur-md border-b border-navyBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#topo" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+        <span class="w-11 h-10 sm:w-12 sm:h-11 rounded-xl bg-navySurface border border-navyBorderStrong flex items-center justify-center overflow-hidden shrink-0 p-1 group-hover:border-blueText transition-colors">
+          <img
+            src="https://i.postimg.cc/nVTmbTs8/BRG-TURISMO-LOGOMARCAG.png"
+            alt="Logo BRG Turismo"
+            onerror="this.onerror=null; this.src='https://placehold.co/96x72/000000/3B6EC9?text=BRG';"
+            class="w-full h-full object-contain"
+          />
+        </span>
+        <div class="leading-tight min-w-0">
+          <span class="block font-display font-extrabold text-base sm:text-lg tracking-tight text-blueText truncate">
+            BRG TURISMO
+          </span>
+          <span class="block text-[11px] tracking-wide text-blueTextDim font-normal truncate">
+            SP &middot; GO &middot; MA &middot; PI
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-8 text-sm font-normal text-blueTextSoft">
+        <a href="#servicos" class="hover:text-blueText transition-colors py-2">Serviços</a>
+        <a href="#encomendas" class="hover:text-blueText transition-colors py-2">Encomendas</a>
+        <a href="#central" class="hover:text-blueText transition-colors py-2">WhatsApp</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a
+          href="#central"
+          class="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-navySurface text-blueTextSoft border border-navyBorder hover:border-navyBorderStrong hover:text-blueText transition-colors"
+        >
+          <span>Selecionados</span>
+          <span id="selected-counter" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-bold bg-navyAction text-blueText border border-blueText/60">
+            0
+          </span>
+        </a>
+
+        <a
+          href="https://wa.me/5599981413509?text=Ol%C3%A1%20BRG%20Turismo!%20Gostaria%20de%20comprar%20passagens."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navyAction hover:bg-navyActionHover text-blueText border border-navyBorderStrong active:scale-[0.98] transition-all"
+        >
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO DUAS COLUNAS ==================== -->
+  <section id="topo" class="relative overflow-hidden bg-voidBlack pt-10 pb-14 sm:pt-20 sm:pb-24">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-28 right-0 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-navyAction/20 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center anim-enter">
+        <!-- Coluna Esquerda: Texto Principal -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-navySurface border border-navyBorder text-blueTextSoft text-xs sm:text-sm font-normal mb-5 sm:mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-blueText"></span>
+            <span>BRG Turismo &middot; Passagens, Fretamento e Encomendas</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] tracking-tight text-blueText leading-[1.12] mb-5 sm:mb-6">
+            Viagens interestaduais, fretamento e encomendas com confiança.
+          </h1>
+
+          <p class="text-sm sm:text-lg text-blueTextSoft leading-relaxed max-w-2xl mb-7 sm:mb-10">
+            Atendimento direto entre <strong class="font-semibold text-blueText">São Paulo</strong>, <strong class="font-semibold text-blueText">Goiânia</strong>, <strong class="font-semibold text-blueText">Maranhão</strong> e <strong class="font-semibold text-blueText">Piauí</strong>, com frota executiva e canais dedicados no WhatsApp.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5">
+            <a
+              href="#servicos"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold bg-navyAction hover:bg-navyActionHover text-blueText border border-navyBorderStrong active:scale-[0.98] transition-all"
+            >
+              <span>Ver serviços</span>
+              <span aria-hidden="true">&#8595;</span>
+            </a>
+
+            <a
+              href="#central"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3.5 rounded-xl text-sm sm:text-base font-medium bg-navySurface hover:bg-navyCard text-blueTextSoft hover:text-blueText border border-navyBorderStrong active:scale-[0.98] transition-all"
+            >
+              <span>Solicitar via WhatsApp</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Card de Marca e Frota -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-navySurface border border-navyBorderStrong p-6 sm:p-8 shadow-navyGlow">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-blueTextDim mb-5">
+              <span>Frota &amp; Marca</span>
+              <span>BRG TURISMO</span>
+            </div>
+
+            <div
+              onclick="openLightbox('https://i.postimg.cc/kGhDV187/Whats-App-Image-2026-12-15-at-21-48-30.jpg', 'Ônibus da frota BRG Turismo')"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('https://i.postimg.cc/kGhDV187/Whats-App-Image-2026-12-15-at-21-48-30.jpg', 'Ônibus da frota BRG Turismo');}"
+              class="group rounded-xl bg-voidBlack border border-navyBorder p-5 sm:p-6 flex flex-col items-center justify-center text-center cursor-zoom-in"
+            >
+              <img
+                src="https://i.postimg.cc/nVTmbTs8/BRG-TURISMO-LOGOMARCAG.png"
+                alt="Logomarca Oficial BRG Turismo"
+                onerror="this.onerror=null; this.src='https://placehold.co/320x120/000000/3B6EC9?text=BRG+TURISMO';"
+                class="h-14 sm:h-16 w-auto object-contain mb-4"
+              />
+              <div class="w-full rounded-lg overflow-hidden border border-navyBorder aspect-[16/10]">
+                <img
+                  src="https://i.postimg.cc/kGhDV187/Whats-App-Image-2026-12-15-at-21-48-30.jpg"
+                  alt="Ônibus da frota BRG Turismo"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/081226/3B6EC9?text=FROTA+BRG+TURISMO';"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-navyBorder flex items-center justify-between text-xs text-blueTextDim">
+              <span>Passagens: +55 99 98141-3509</span>
+              <span class="text-blueTextSoft font-medium">Fretes: +55 99 8413-5926</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVIÇOS ==================== -->
+  <section id="servicos" class="py-14 sm:py-20 border-t border-navyBorder bg-deepBlack">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
+        <div class="max-w-2xl">
+          <span class="text-xs font-medium uppercase tracking-[0.18em] text-blueTextDim block mb-2">
+            BRG Turismo &middot; Serviços
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-blueText mb-3">
+            Passagens, fretamento e encomendas
+          </h2>
+          <p class="text-sm sm:text-base text-blueTextSoft">
+            Marque os serviços desejados para montar sua mensagem ou clique em consultar para abrir o WhatsApp direto.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="clear-selection-btn"
+          onclick="clearAllServices()"
+          class="hidden self-start md:self-auto min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-blueTextSoft hover:text-blueText bg-navySurface border border-navyBorder hover:border-navyBorderStrong transition-all"
+        >
+          Limpar seleção
+        </button>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ENCOMENDAS: CAXIAS À SÃO PAULO ==================== -->
+  <section id="encomendas" class="py-14 sm:py-20 border-t border-navyBorder bg-voidBlack">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <div
+            onclick="openLightbox('https://i.postimg.cc/hvjyKvcg/image.png', 'Entregamos Encomenda — De Caxias à São Paulo (Agência de Caxias)')"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('https://i.postimg.cc/hvjyKvcg/image.png', 'Entregamos Encomenda — De Caxias à São Paulo (Agência de Caxias)');}"
+            class="group relative min-h-[360px] sm:min-h-[420px] rounded-2xl overflow-hidden border border-navyBorderStrong bg-navySurface shadow-cardGlow cursor-zoom-in flex flex-col justify-between p-6 sm:p-8"
+          >
+            <img
+              src="https://i.postimg.cc/hvjyKvcg/image.png"
+              alt="Entregamos Encomenda — De Caxias à São Paulo (Agência de Caxias)"
+              onerror="this.onerror=null; this.src='https://placehold.co/960x720/081226/3B6EC9?text=DE+CAXIAS+A+SAO+PAULO';"
+              class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-voidBlack via-voidBlack/55 to-voidBlack/70"></div>
+
+            <div class="relative z-10 max-w-sm">
+              <span class="inline-block px-3 py-1 rounded-md bg-voidBlack/90 border border-navyBorderStrong text-[11px] font-bold uppercase tracking-[0.2em] text-blueText mb-3">
+                Agência de Caxias
+              </span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-blueText leading-tight">
+                Entregamos Encomenda
+              </h3>
+              <p class="mt-1 font-display font-bold text-lg sm:text-xl uppercase text-blueTextSoft">
+                De Caxias &rarr; À São Paulo
+              </p>
+            </div>
+
+            <div class="relative z-10 pt-4 border-t border-navyBorder/80 flex items-end justify-between gap-4">
+              <div>
+                <p class="font-display font-bold text-lg text-blueText">(99) 8141-3509</p>
+                <p class="text-xs text-blueTextSoft">Agência de Caxias</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-voidBlack/90 border border-navyBorderStrong text-[11px] font-bold uppercase tracking-wider text-blueText">
+                Ampliar &#8599;
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <span class="text-xs font-medium uppercase tracking-[0.18em] text-blueTextDim block mb-2">
+            Agência de Caxias
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-blueText mb-4">
+            Encomendas de Caxias à São Paulo
+          </h2>
+          <p class="text-sm sm:text-base text-blueTextSoft leading-relaxed mb-6">
+            Envio de encomendas e volumes com atendimento direto na <strong class="font-semibold text-blueText">Agência de Caxias</strong> no trajeto para <strong class="font-semibold text-blueText">São Paulo</strong>.
+          </p>
+
+          <div class="rounded-2xl bg-navySurface border border-navyBorder divide-y divide-navyBorder mb-6">
+            <div class="p-4 flex items-center justify-between gap-4 text-sm">
+              <span class="text-blueTextDim">Trajeto</span>
+              <span class="text-blueText font-semibold">Caxias (MA) &rarr; São Paulo (SP)</span>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-4 text-sm">
+              <span class="text-blueTextDim">Unidade</span>
+              <span class="text-blueText font-semibold">Agência de Caxias</span>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-4 text-sm">
+              <span class="text-blueTextDim">Contato</span>
+              <span class="text-blueText font-mono font-semibold">(99) 8141-3509</span>
+            </div>
+          </div>
+
+          <a
+            href="https://wa.me/5599981413509?text=Ol%C3%A1%20BRG%20Turismo!%20Vim%20pela%20Ag%C3%AAncia%20de%20Caxias%20e%20gostaria%20de%20enviar%20uma%20encomenda%20de%20Caxias%20para%20S%C3%A3o%20Paulo."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-navyAction hover:bg-navyActionHover text-blueText border border-navyBorderStrong transition-colors"
+          >
+            Falar com Agência de Caxias
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CENTRAL WHATSAPP (FORMULÁRIO + PRÉVIA) ==================== -->
+  <section id="central" class="py-14 sm:py-24 border-t border-navyBorder bg-deepBlack">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8 sm:mb-12">
+        <span class="text-xs font-medium uppercase tracking-[0.18em] text-blueTextDim block mb-2">
+          Atendimento Direto
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-blueText mb-3">
+          Monte sua mensagem para o WhatsApp
+        </h2>
+        <p class="text-sm sm:text-base text-blueTextSoft">
+          Escolha o canal, preencha os dados e confira a prévia antes de abrir o WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+        <!-- Formulário -->
+        <div class="lg:col-span-7 bg-navySurface rounded-2xl border border-navyBorder p-5 sm:p-8 shadow-cardGlow space-y-5">
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-blueTextDim mb-2.5">
+              Canal de atendimento
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                id="channel-passagens-btn"
+                onclick="setActiveChannel('passagens')"
+                class="min-h-[56px] p-4 rounded-xl text-left border transition-all bg-navyAction border-navyBorderStrong text-blueText font-bold"
+              >
+                <span class="block text-xs font-bold uppercase tracking-wider">Passagens</span>
+                <span class="block text-sm font-mono mt-0.5">+55 99 98141-3509</span>
+              </button>
+              <button
+                type="button"
+                id="channel-fretes-btn"
+                onclick="setActiveChannel('fretes')"
+                class="min-h-[56px] p-4 rounded-xl text-left border transition-all bg-voidBlack border-navyBorder text-blueTextDim hover:border-navyBorderStrong"
+              >
+                <span class="block text-xs font-bold uppercase tracking-wider">Fretes &amp; Encomendas</span>
+                <span class="block text-sm font-mono mt-0.5">+55 99 8413-5926</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="passenger-name" class="block text-xs font-bold uppercase tracking-wider text-blueTextSoft mb-1.5">
+                Seu nome
+              </label>
+              <input
+                id="passenger-name"
+                type="text"
+                placeholder="Ex.: Carlos Eduardo"
+                oninput="updateWhatsAppPreview()"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-voidBlack border border-navyBorder text-blueText placeholder:text-blueTextDim/70 focus:outline-none focus:border-blueText"
+              />
+            </div>
+            <div>
+              <label for="passenger-qty" class="block text-xs font-bold uppercase tracking-wider text-blueTextSoft mb-1.5">
+                Passageiros / Volumes
+              </label>
+              <input
+                id="passenger-qty"
+                type="text"
+                placeholder="Ex.: 2 passagens ou 1 caixa"
+                oninput="updateWhatsAppPreview()"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-voidBlack border border-navyBorder text-blueText placeholder:text-blueTextDim/70 focus:outline-none focus:border-blueText"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="route-origin" class="block text-xs font-bold uppercase tracking-wider text-blueTextSoft mb-1.5">
+                Origem
+              </label>
+              <select
+                id="route-origin"
+                onchange="updateWhatsAppPreview()"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-voidBlack border border-navyBorder text-blueText focus:outline-none focus:border-blueText"
+              >
+                <option value="Piauí (PI)">Piauí (PI)</option>
+                <option value="Maranhão (MA)">Maranhão (MA)</option>
+                <option value="Goiânia (GO)">Goiânia (GO)</option>
+                <option value="São Paulo (SP)">São Paulo (SP)</option>
+              </select>
+            </div>
+            <div>
+              <label for="route-destination" class="block text-xs font-bold uppercase tracking-wider text-blueTextSoft mb-1.5">
+                Destino
+              </label>
+              <select
+                id="route-destination"
+                onchange="updateWhatsAppPreview()"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-voidBlack border border-navyBorder text-blueText focus:outline-none focus:border-blueText"
+              >
+                <option value="São Paulo (SP)">São Paulo (SP)</option>
+                <option value="Goiânia (GO)">Goiânia (GO)</option>
+                <option value="Maranhão (MA)">Maranhão (MA)</option>
+                <option value="Piauí (PI)">Piauí (PI)</option>
+              </select>
+            </div>
+            <div>
+              <label for="travel-date" class="block text-xs font-bold uppercase tracking-wider text-blueTextSoft mb-1.5">
+                Data aproximada
+              </label>
+              <input
+                id="travel-date"
+                type="text"
+                placeholder="Ex.: 20/12"
+                oninput="updateWhatsAppPreview()"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-voidBlack border border-navyBorder text-blueText placeholder:text-blueTextDim/70 focus:outline-none focus:border-blueText"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="travel-notes" class="block text-xs font-bold uppercase tracking-wider text-blueTextSoft mb-1.5">
+              Observações
+            </label>
+            <textarea
+              id="travel-notes"
+              rows="3"
+              placeholder="Ex.: Cidade de embarque, bagagem ou detalhes da encomenda..."
+              oninput="updateWhatsAppPreview()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-voidBlack border border-navyBorder text-blueText placeholder:text-blueTextDim/70 focus:outline-none focus:border-blueText resize-y"
+            ></textarea>
+          </div>
+
+          <div id="status-banner" class="hidden rounded-xl bg-voidBlack border border-navyBorderStrong px-4 py-3 text-xs sm:text-sm text-blueText"></div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button
+              type="button"
+              onclick="openWhatsAppChat()"
+              class="flex-1 min-h-[50px] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-navyAction hover:bg-navyActionHover text-blueText border border-navyBorderStrong transition-colors"
+            >
+              <span id="send-button-label">Abrir WhatsApp de Passagens</span>
+            </button>
+            <button
+              type="button"
+              onclick="copyMessageText()"
+              class="min-h-[50px] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-voidBlack hover:bg-navyCard text-blueTextSoft hover:text-blueText border border-navyBorderStrong transition-colors"
+            >
+              Copiar mensagem
+            </button>
+          </div>
+        </div>
+
+        <!-- Prévia -->
+        <div class="lg:col-span-5 bg-navySurface rounded-2xl border border-navyBorder p-5 sm:p-6 shadow-cardGlow lg:sticky lg:top-24">
+          <div class="pb-4 mb-4 border-b border-navyBorder">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-blueText">Prévia da Mensagem</h3>
+            <p id="preview-channel-label" class="text-xs text-blueTextSoft mt-1">Destino: Passagens (+55 99 98141-3509)</p>
+          </div>
+          <div class="rounded-xl bg-voidBlack border border-navyBorder p-4">
+            <pre id="whatsapp-preview-box" class="whitespace-pre-wrap break-words font-sans text-xs sm:text-sm text-blueTextSoft leading-relaxed"></pre>
+          </div>
+          <div class="mt-4 pt-3 border-t border-navyBorder">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-blueTextDim mb-1">Link direto</span>
+            <a
+              id="direct-wa-anchor"
+              href="https://wa.me/5599981413509"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-mono text-blueTextSoft hover:text-blueText break-all underline underline-offset-2"
+            >
+              https://wa.me/5599981413509
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="bg-voidBlack border-t border-navyBorder py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <div class="h-10 px-2.5 rounded-lg bg-navySurface border border-navyBorder flex items-center justify-center shrink-0">
+          <img
+            src="https://i.postimg.cc/nVTmbTs8/BRG-TURISMO-LOGOMARCAG.png"
+            alt="BRG Turismo"
+            onerror="this.onerror=null; this.src='https://placehold.co/96x40/000000/3B6EC9?text=BRG';"
+            class="h-6 w-auto object-contain"
+          />
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm text-blueText">BRG TURISMO</p>
+          <p class="text-xs text-blueTextDim">
+            &copy; <span id="footer-year">2026</span> BRG Turismo. Todos os direitos reservados.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold uppercase tracking-wider">
+        <a
+          href="https://wa.me/5599981413509"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-lg bg-navyAction hover:bg-navyActionHover text-blueText border border-navyBorderStrong transition-colors"
+        >
+          Passagens
+        </a>
+        <a
+          href="https://wa.me/559984135926"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-lg bg-navySurface hover:bg-navyCard text-blueTextSoft hover:text-blueText border border-navyBorderStrong transition-colors"
+        >
+          Fretes
+        </a>
+        <a
+          href="https://www.instagram.com/brgturismo/reels/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-lg bg-voidBlack hover:bg-navySurface text-blueTextDim hover:text-blueText border border-navyBorder transition-colors"
+        >
+          Instagram
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BARRA FIXA MOBILE ==================== -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-voidBlack/95 backdrop-blur-md border-t border-navyBorderStrong px-3 py-2.5">
+    <div class="grid grid-cols-2 gap-2.5">
+      <a
+        href="https://wa.me/5599981413509?text=Ol%C3%A1%20BRG%20Turismo!%20Gostaria%20de%20comprar%20passagens."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-navyAction text-blueText border border-navyBorderStrong text-xs font-bold uppercase tracking-wider"
+      >
+        Passagens
+      </a>
+      <a
+        href="https://wa.me/559984135926?text=Ol%C3%A1%20BRG%20Turismo!%20Gostaria%20de%20um%20or%C3%A7amento%20de%20frete."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-navySurface text-blueTextSoft border border-navyBorderStrong text-xs font-bold uppercase tracking-wider"
+      >
+        Fretes
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE AMPLIAÇÃO DE IMAGEM ==================== -->
+  <div
+    id="image-lightbox"
+    onclick="if(event.target===this) closeLightbox()"
+    class="hidden fixed inset-0 z-50 bg-voidBlack/95 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visualização ampliada"
+  >
+    <div class="relative max-w-5xl w-full rounded-2xl overflow-hidden border border-navyBorderStrong bg-navySurface shadow-navyGlow">
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        class="absolute top-3 right-3 z-10 min-w-[42px] min-h-[42px] rounded-xl bg-voidBlack/90 border border-navyBorderStrong text-blueText font-bold text-lg hover:bg-navyAction transition-colors"
+        aria-label="Fechar imagem"
+      >
+        &times;
+      </button>
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="w-full max-h-[85vh] object-contain bg-voidBlack"
+      />
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    const WHATSAPP_CHANNELS = {
+      passagens: {
+        digits: '5599981413509',
+        display: '+55 99 98141-3509',
+        title: 'Passagens',
+        buttonLabel: 'Abrir WhatsApp de Passagens',
+      },
+      fretes: {
+        digits: '559984135926',
+        display: '+55 99 8413-5926',
+        title: 'Fretes & Encomendas',
+        buttonLabel: 'Abrir WhatsApp de Fretes',
+      },
+    };
+
+    const BRG_SERVICES = [
+      {
+        id: 'passagens-interestaduais',
+        title: 'Passagens Interestaduais',
+        tag: 'Passagens',
+        channel: 'passagens',
+        description: 'Viagens entre São Paulo, Goiânia, Maranhão e Piauí com conforto e suporte no embarque.',
+        highlights: ['Poltronas reclináveis e ar-condicionado', 'Consulta rápida de datas'],
+      },
+      {
+        id: 'fretamento-grupos',
+        title: 'Fretamento para Grupos',
+        tag: 'Fretes',
+        channel: 'fretes',
+        description: 'Locação de ônibus executivo com motoristas experientes para viagens, eventos e excursões.',
+        highlights: ['Roteiro sob medida', 'Orçamento direto no WhatsApp'],
+      },
+      {
+        id: 'encomendas-cargas-leves',
+        title: 'Transporte de Encomendas',
+        tag: 'Fretes',
+        channel: 'fretes',
+        description: 'Envio de encomendas e volumes com atenção à rota e atendimento pela Agência de Caxias.',
+        highlights: ['Rota Caxias à São Paulo e eixos', 'Acompanhamento direto'],
+      },
+    ];
+
+    const selectedServiceIds = new Set();
+    let activeChannel = 'passagens';
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openLightbox(src, altText) {
+      const modal = document.getElementById('image-lightbox');
+      const img = document.getElementById('lightbox-img');
+      if (!modal || !img) return;
+      img.src = src;
+      img.alt = altText || 'Imagem BRG Turismo';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('image-lightbox');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeLightbox();
+    });
+
+    function setActiveChannel(channelKey) {
+      activeChannel = channelKey === 'fretes' ? 'fretes' : 'passagens';
+      const passagensBtn = document.getElementById('channel-passagens-btn');
+      const fretesBtn = document.getElementById('channel-fretes-btn');
+      const sendBtnLabel = document.getElementById('send-button-label');
+      const previewChannelLabel = document.getElementById('preview-channel-label');
+      const info = WHATSAPP_CHANNELS[activeChannel];
+
+      if (passagensBtn && fretesBtn) {
+        if (activeChannel === 'passagens') {
+          passagensBtn.className = 'min-h-[56px] p-4 rounded-xl text-left border transition-all bg-navyAction border-navyBorderStrong text-blueText font-bold';
+          fretesBtn.className = 'min-h-[56px] p-4 rounded-xl text-left border transition-all bg-voidBlack border-navyBorder text-blueTextDim hover:border-navyBorderStrong';
+        } else {
+          fretesBtn.className = 'min-h-[56px] p-4 rounded-xl text-left border transition-all bg-navyAction border-navyBorderStrong text-blueText font-bold';
+          passagensBtn.className = 'min-h-[56px] p-4 rounded-xl text-left border transition-all bg-voidBlack border-navyBorder text-blueTextDim hover:border-navyBorderStrong';
+        }
+      }
+
+      if (sendBtnLabel) sendBtnLabel.textContent = info.buttonLabel;
+      if (previewChannelLabel) previewChannelLabel.textContent = `Destino: ${info.title} (${info.display})`;
+      updateWhatsAppPreview();
+    }
+
+    function toggleService(serviceId) {
+      const service = BRG_SERVICES.find((item) => item.id === serviceId);
+      if (!service) return;
+
+      if (selectedServiceIds.has(serviceId)) {
+        selectedServiceIds.delete(serviceId);
+      } else {
+        selectedServiceIds.add(serviceId);
+        setActiveChannel(service.channel);
+      }
+
+      renderServicesGrid();
+      updateSelectedCounter();
+      updateWhatsAppPreview();
+    }
+
+    function selectAndScrollToService(serviceId) {
+      const service = BRG_SERVICES.find((item) => item.id === serviceId);
+      if (!service) return;
+
+      selectedServiceIds.clear();
+      selectedServiceIds.add(serviceId);
+      setActiveChannel(service.channel);
+
+      renderServicesGrid();
+      updateSelectedCounter();
+      updateWhatsAppPreview();
+
+      const section = document.getElementById('central');
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function clearAllServices() {
+      selectedServiceIds.clear();
+      renderServicesGrid();
+      updateSelectedCounter();
+      updateWhatsAppPreview();
+    }
+
+    function updateSelectedCounter() {
+      const count = selectedServiceIds.size;
+      const badge = document.getElementById('selected-counter');
+      const clearBtn = document.getElementById('clear-selection-btn');
+      if (badge) badge.textContent = String(count);
+      if (clearBtn) clearBtn.classList.toggle('hidden', count === 0);
+    }
+
+    function renderServicesGrid() {
+      const grid = document.getElementById('services-grid');
+      if (!grid) return;
+
+      grid.innerHTML = BRG_SERVICES.map((service) => {
+        const isSelected = selectedServiceIds.has(service.id);
+        const highlightsHtml = service.highlights
+          .map(
+            (item) => `
+              <li class="flex items-start gap-2 text-xs text-blueTextDim">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blueText shrink-0"></span>
+                <span>${escapeHtml(item)}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        return `
+          <article
+            class="clean-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between border ${
+              isSelected
+                ? 'bg-navyCard border-blueText shadow-cardGlow'
+                : 'bg-navySurface border-navyBorder hover:border-navyBorderStrong'
+            }"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider ${
+                  isSelected
+                    ? 'bg-navyAction text-blueText border border-blueText'
+                    : 'bg-voidBlack text-blueTextSoft border border-navyBorder'
+                }">
+                  ${escapeHtml(service.tag)}
+                </span>
+                ${
+                  isSelected
+                    ? '<span class="text-[11px] font-semibold uppercase tracking-wider text-blueText">Selecionado</span>'
+                    : ''
+                }
+              </div>
+
+              <h3 class="text-lg font-bold text-blueText mb-2">${escapeHtml(service.title)}</h3>
+              <p class="text-sm text-blueTextSoft leading-relaxed mb-4">${escapeHtml(service.description)}</p>
+
+              <ul class="space-y-1.5 mb-5 pt-3 border-t border-navyBorder">
+                ${highlightsHtml}
+              </ul>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                onclick="toggleService('${service.id}')"
+                class="flex-1 min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
+                  isSelected
+                    ? 'bg-voidBlack text-blueText border border-blueText'
+                    : 'bg-navyAction hover:bg-navyActionHover text-blueText border border-navyBorderStrong'
+                }"
+              >
+                ${isSelected ? 'Remover' : 'Selecionar'}
+              </button>
+
+              <button
+                type="button"
+                onclick="selectAndScrollToService('${service.id}')"
+                class="min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-voidBlack hover:bg-navyCard text-blueTextSoft hover:text-blueText border border-navyBorder transition-colors"
+              >
+                Consultar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function buildFormattedWhatsAppMessage() {
+      const name = (document.getElementById('passenger-name')?.value || '').trim() || '[Seu nome]';
+      const qty = (document.getElementById('passenger-qty')?.value || '').trim() || 'A definir';
+      const origin = document.getElementById('route-origin')?.value || 'Piauí (PI)';
+      const destination = document.getElementById('route-destination')?.value || 'São Paulo (SP)';
+      const dateVal = (document.getElementById('travel-date')?.value || '').trim() || 'A combinar';
+      const notesVal = (document.getElementById('travel-notes')?.value || '').trim();
+
+      const chosen = BRG_SERVICES.filter((s) => selectedServiceIds.has(s.id));
+      const introLine =
+        activeChannel === 'fretes'
+          ? 'Olá, BRG Turismo! Gostaria de solicitar um orçamento de fretamento / encomenda:'
+          : 'Olá, BRG Turismo! Gostaria de consultar disponibilidade e valores de passagens:';
+
+      const lines = [
+        introLine,
+        '',
+        `*Nome:* ${name}`,
+        `*Origem:* ${origin}`,
+        `*Destino:* ${destination}`,
+        `*Data aproximada:* ${dateVal}`,
+        `*Quantidade / Volume:* ${qty}`,
+      ];
+
+      if (chosen.length > 0) {
+        lines.push('');
+        lines.push('*Serviços selecionados:*');
+        chosen.forEach((item) => lines.push(`• ${item.title}`));
+      }
+
+      if (notesVal) {
+        lines.push('');
+        lines.push(`*Observações:* ${notesVal}`);
+      }
+
+      lines.push('');
+      lines.push('Aguardo retorno. Obrigado(a)!');
+
+      return lines.join('\n');
+    }
+
+    function updateWhatsAppPreview() {
+      const previewEl = document.getElementById('whatsapp-preview-box');
+      const anchorEl = document.getElementById('direct-wa-anchor');
+      const channel = WHATSAPP_CHANNELS[activeChannel];
+      const msg = buildFormattedWhatsAppMessage();
+      const url = `https://wa.me/${channel.digits}?text=${encodeURIComponent(msg)}`;
+
+      if (previewEl) previewEl.textContent = msg;
+      if (anchorEl) {
+        anchorEl.href = url;
+        anchorEl.textContent = url;
+      }
+    }
+
+    function showBanner(text) {
+      const banner = document.getElementById('status-banner');
+      if (!banner) return;
+      banner.textContent = text;
+      banner.classList.remove('hidden');
+    }
+
+    function openWhatsAppChat() {
+      try {
+        const channel = WHATSAPP_CHANNELS[activeChannel];
+        const msg = buildFormattedWhatsAppMessage();
+        const url = `https://wa.me/${channel.digits}?text=${encodeURIComponent(msg)}`;
+        showBanner(`Abrindo WhatsApp de ${channel.title} (${channel.display})...`);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        showBanner('Use o link direto ou o botão "Copiar mensagem" ao lado.');
+      }
+    }
+
+    function copyMessageText() {
+      try {
+        const text = buildFormattedWhatsAppMessage();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+
+        showBanner(
+          ok
+            ? 'Mensagem copiada! Cole diretamente no WhatsApp.'
+            : 'Selecione o texto da prévia para copiar manualmente.'
+        );
+      } catch (err) {
+        showBanner('Selecione o texto da prévia para copiar manualmente.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      renderServicesGrid();
+      updateSelectedCounter();
+      setActiveChannel('passagens');
+    });
+  </script>
+</body>
+</html>
